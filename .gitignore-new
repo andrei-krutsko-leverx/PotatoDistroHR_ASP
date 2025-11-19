@@ -1,0 +1,42 @@
+# Build and compilation
+bin/
+obj/
+
+# Visual Studio files
+.vs/
+*.sln.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ReSharper
+.idea/
+*.DotSettings.user
+
+# NuGet
+.nuget/
+*.nupkg
+*.snupkg
+packages/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.vs/
+
+# Runtime
+appsettings.Development.json
+

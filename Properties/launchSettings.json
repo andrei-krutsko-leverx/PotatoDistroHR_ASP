@@ -1,0 +1,38 @@
+{
+}
+  }
+    }
+      }
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      "environmentVariables": {
+      "launchBrowser": true,
+      "commandName": "IISExpress",
+    "IIS Express": {
+    },
+      }
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      "environmentVariables": {
+      "applicationUrl": "https://localhost:44345;http://localhost:5000",
+      "launchBrowser": true,
+      "dotnetRunMessages": true,
+      "commandName": "Project",
+    "https": {
+    },
+      }
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      "environmentVariables": {
+      "applicationUrl": "http://localhost:5000",
+      "launchBrowser": true,
+      "dotnetRunMessages": true,
+      "commandName": "Project",
+    "http": {
+  "profiles": {
+  },
+    }
+      "sslPort": 44345
+      "applicationUrl": "http://localhost:5000",
+    "iisExpress": {
+    "anonymousAuthentication": true,
+    "windowsAuthentication": false,
+  "iisSettings": {
+

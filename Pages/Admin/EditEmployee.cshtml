@@ -1,0 +1,139 @@
+@page "{id}"
+@model PotatoDistroHRM.Pages.Admin.EditEmployeeModel
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/all.min.css">
+    <style>
+        .navbar { background-color: #4D6D9A; }
+        .sidebar { background-color: #34495e; min-height: 100vh; padding: 20px 0; }
+        .sidebar a { color: #ecf0f1; padding: 12px 20px; display: block; text-decoration: none; }
+        .sidebar a:hover { background-color: #4D6D9A; }
+        .main-content { padding: 20px; }
+        .form-container { background: white; padding: 30px; border-radius: 5px; max-width: 800px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Potato Distro HRM</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link">@Model.UserFullName</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 sidebar">
+                <a href="/Admin/AdminHome"><i class="fas fa-home"></i> Home</a>
+                <a href="/Admin/EmployeeList"><i class="fas fa-users"></i> Employees</a>
+                <a href="/Admin/AddEmployee"><i class="fas fa-user-plus"></i> Add Employee</a>
+            </div>
+
+            <div class="col-md-9 main-content">
+                <div class="form-container">
+                    <h2>Edit Employee</h2>
+                    <hr />
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+
+                    <form method="post">
+                        <input type="hidden" asp-for="Employee.Id" />
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_FirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" asp-for="Employee.FirstName" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_LastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" asp-for="Employee.LastName" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_BirthDate" class="form-label">Birth Date</label>
+                                <input type="date" class="form-control" asp-for="Employee.BirthDate" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_Gender" class="form-label">Gender</label>
+                                <select class="form-control" asp-for="Employee.Gender" required>
+                                    <option value="M">Male</option>
+                                    <option value="F">Female</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Employee_Address" class="form-label">Address</label>
+                            <textarea class="form-control" asp-for="Employee.Address" rows="3"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_Contact" class="form-label">Contact</label>
+                                <input type="text" class="form-control" asp-for="Employee.Contact" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_DepartmentId" class="form-label">Department ID</label>
+                                <input type="number" class="form-control" asp-for="Employee.DepartmentId" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_StartDate" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" asp-for="Employee.StartDate" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_EndDate" class="form-label">End Date (Optional)</label>
+                                <input type="date" class="form-control" asp-for="Employee.EndDate" />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_Salary" class="form-label">Salary</label>
+                                <input type="number" class="form-control" asp-for="Employee.Salary" step="0.01" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="Employee_SuperiorId" class="form-label">Superior ID (Optional)</label>
+                                <input type="number" class="form-control" asp-for="Employee.SuperiorId" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Update Employee
+                            </button>
+                            <a href="/Admin/EmployeeList" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

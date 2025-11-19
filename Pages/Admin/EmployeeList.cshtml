@@ -1,0 +1,107 @@
+@page
+@model PotatoDistroHRM.Pages.Admin.EmployeeListModel
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/all.min.css">
+    <style>
+        .navbar { background-color: #4D6D9A; }
+        .sidebar { background-color: #34495e; min-height: 100vh; padding: 20px 0; }
+        .sidebar a { color: #ecf0f1; padding: 12px 20px; display: block; text-decoration: none; }
+        .sidebar a:hover { background-color: #4D6D9A; }
+        .main-content { padding: 20px; }
+        table { background: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Potato Distro HRM</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link">@Model.UserFullName</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Logout">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3 sidebar">
+                <a href="/Admin/AdminHome"><i class="fas fa-home"></i> Home</a>
+                <a href="/Admin/EmployeeList"><i class="fas fa-users"></i> Employees</a>
+                <a href="/Admin/AddEmployee"><i class="fas fa-user-plus"></i> Add Employee</a>
+                <a href="/Admin/ManageLeave"><i class="fas fa-calendar-alt"></i> Manage Leaves</a>
+                <a href="/Admin/ManagePayroll"><i class="fas fa-money-bill"></i> Manage Payroll</a>
+            </div>
+
+            <div class="col-md-9 main-content">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Employee List</h2>
+                    <a href="/Admin/AddEmployee" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Add New Employee
+                    </a>
+                </div>
+
+                @if (Model.Employees.Count > 0)
+                {
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email/Contact</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var employee in Model.Employees)
+                            {
+                                <tr>
+                                    <td>@employee.Id</td>
+                                    <td>@employee.FirstName</td>
+                                    <td>@employee.LastName</td>
+                                    <td>@employee.Contact</td>
+                                    <td>@employee.DepartmentId</td>
+                                    <td>@employee.Salary.ToString("C")</td>
+                                    <td>
+                                        <a href="/Admin/EditEmployee?id=@employee.Id" class="btn btn-sm btn-warning">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                        <a href="/Admin/DeleteEmployee?id=@employee.Id" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="alert alert-info">No employees found.</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

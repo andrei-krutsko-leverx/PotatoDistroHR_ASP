@@ -1,0 +1,149 @@
+@page
+@model PotatoDistroHRM.Pages.LoginModel
+@{
+    ViewData["Title"] = "Potato Distro HRM - Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/all.min.css">
+    <style>
+        .register-photo {
+            background: #f1f7fc;
+            padding: 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .register-photo .image-holder {
+            display: table-cell;
+            width: 60%;
+            vertical-align: middle;
+            background-color: #4D6D9A;
+            padding: 40px;
+            color: white;
+        }
+        .register-photo .form-holder {
+            display: table-cell;
+            width: 40%;
+            vertical-align: middle;
+            padding: 40px;
+        }
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4D6D9A;
+        }
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+        .login-form label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .login-form input[type="text"],
+        .login-form input[type="password"],
+        .login-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .login-form input[type="text"]:focus,
+        .login-form input[type="password"]:focus,
+        .login-form select:focus {
+            outline: none;
+            border-color: #4D6D9A;
+            box-shadow: 0 0 5px rgba(77, 109, 154, 0.3);
+        }
+        .login-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4D6D9A;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .login-form button:hover {
+            background-color: #3d5277;
+        }
+        .alert {
+            margin-bottom: 20px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo img {
+            max-width: 150px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-photo">
+        <div class="image-holder">
+            <div class="logo">
+                <h1>Potato Distro HRM</h1>
+                <p style="font-size: 18px; margin-top: 10px;">Human Resource Management System</p>
+            </div>
+        </div>
+        <div class="form-holder">
+            <div class="login-form">
+                <h2>Login</h2>
+                
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @Model.ErrorMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="form-group">
+                        <label for="Mode">Select Mode:</label>
+                        <select id="Mode" name="Mode" class="form-control" required>
+                            <option value="Employee" selected>Employee</option>
+                            <option value="Admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Id">Employee ID:</label>
+                        <input type="text" id="Id" name="Id" class="form-control" placeholder="Enter your ID" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Password">Password:</label>
+                        <input type="password" id="Password" name="Password" class="form-control" placeholder="Enter your password" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

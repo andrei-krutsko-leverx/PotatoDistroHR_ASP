@@ -1,0 +1,13 @@
+namespace PotatoDistroHRM.Models
+{
+    public class Leave
+    {
+        public int Id { get; set; }
+        public int EmployeeId { get; set; }
+        public string StartDate { get; set; } = string.Empty;
+        public string EndDate { get; set; } = string.Empty;
+        public string Reason { get; set; } = string.Empty;
+        public string Status { get; set; } = string.Empty;
+    }
+}
+
